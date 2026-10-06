@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600;700&display=swap');
 @import "tailwindcss";
-@import "./client-manager/animations.css";
-@import "./client-manager/colors.css";
+@import "./styles/animations.css";
+@import "./styles/colors.css";
 @import '../..//public/assets/css/fonts.css';
 
 :root {

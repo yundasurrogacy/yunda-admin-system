@@ -10,8 +10,8 @@ import LayoutWithGlobalSidebarHeader from "@/components/LayoutWithGlobalSidebarH
 // import { usePathname } from "next/navigation";
 
 export const metadata: Metadata = {
-  title: "孕达代孕管理系统",
-  description: "专业的代孕服务管理平台",
+  title: "孕达后台",
+  description: "申请表审核与博客管理",
 };
 
 

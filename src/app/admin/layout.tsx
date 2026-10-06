@@ -5,11 +5,8 @@ import { cn } from "@/lib/utils"
 import { useSidebar } from "@/context/sidebar-context"
 import { useAppType } from "@/context/app-type-context"
 import { useEffect } from "react"
-import { CommonSidebar } from "@/components/common-sidebar"
-import { getAdminSidebarConfig } from "@/config/sidebar-config"
-
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
-  const { sidebarOpen, setSidebarOpen } = useSidebar();
+  const { sidebarOpen } = useSidebar();
   const { setAppType } = useAppType();
   useEffect(() => {
     setAppType("admin");

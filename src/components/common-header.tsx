@@ -57,29 +57,12 @@ export function CommonHeader({
   useEffect(() => {
     if (typeof window === 'undefined' || typeof document === 'undefined') return;
     // 只在登录页自动跳转
-    const loginPaths: Record<string, string> = {
-      admin: '/admin/login',
-      client: '/client/login',
-      manager: '/client-manager/login',
-      surrogacy: '/surrogacy/login',
-    }
     const currentPath = window.location.pathname
-    const isLoginPage = currentPath === loginPaths[normalizedType]
-    
-    // 检查 cookie 中的登录状态
+    const isLoginPage = currentPath === '/' || currentPath === '/admin/login'
     const isLoggedIn = checkLoginStatus()
-    
-    if (isLoginPage && isLoggedIn) {
-      let homePath = '/';
-      switch (normalizedType) {
-        case 'admin': homePath = '/admin/dashboard'; break;
-        case 'manager': homePath = '/client-manager/dashboard'; break;
-        case 'client': homePath = '/client/dashboard'; break;
-        case 'surrogacy': homePath = '/surrogacy/dashboard'; break;
-        default: homePath = '/';
-      }
-      router.replace(homePath)
-    }
+
+    if (isLoginPage && isLoggedIn)
+      router.replace('/admin/dashboard')
   }, [checkLoginStatus, normalizedType, router])
 
   // 监听全局认证状态变化事件和页面可见性变化
@@ -158,10 +141,12 @@ export function CommonHeader({
     });
     // 清除相关cookie
     const cookieKeys = [
-      `userRole`,
+      "userRole",
       `userRole_${normalizedType}`,
-      `userEmail`,
-      `userId`
+      "userEmail",
+      `userEmail_${normalizedType}`,
+      "userId",
+      `userId_${normalizedType}`,
     ];
     cookieKeys.forEach(key => {
       document.cookie = `${key}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`;
@@ -233,25 +218,7 @@ export function CommonHeader({
           className="inline-block focus:outline-none focus:ring-0 border-none bg-transparent p-0 m-0"
           style={{ cursor: "pointer" }}
           onClick={() => {
-            // 判断登录状态和端类型，跳转到对应页面
-            let targetPath = "/";
-            switch (normalizedType) {
-              case "admin":
-                targetPath = localIsLoggedIn ? "/admin/dashboard" : "/admin/login";
-                break;
-              case "manager":
-                targetPath = localIsLoggedIn ? "/client-manager/dashboard" : "/client-manager/login";
-                break;
-              case "client":
-                targetPath = localIsLoggedIn ? "/client/dashboard" : "/client/login";
-                break;
-              case "surrogacy":
-                targetPath = localIsLoggedIn ? "/surrogacy/dashboard" : "/surrogacy/login";
-                break;
-              default:
-                targetPath = "/";
-            }
-            router.replace(targetPath);
+            router.replace(localIsLoggedIn ? "/admin/dashboard" : "/")
           }}
           tabIndex={0}
           aria-label={t('logo')}

@@ -45,7 +45,7 @@
   "applicationNumber": "申请编号",
   "yearsOld": "岁",
   "hello": "你好，世界！",
-  "welcome": "欢迎来到云达管理系统",
+  "welcome": "欢迎来到孕达管理系统",
   "menu": "菜单",
   "journey_title": "旅程",
   "ivf_clinic_title": "IVF 诊所",
@@ -1363,7 +1363,7 @@
     "eSignSigned": "已签署 (电子签名)",
     "eSignPending": "待签署 (电子签名)",
     "legalAdvisor": "法律顾问",
-    "yundaAdvisor": "云达顾问",
+    "yundaAdvisor": "孕达顾问",
     "advisorName": "姓名",
     "advisorPhone": "电话",
     "advisorEmail": "邮箱"

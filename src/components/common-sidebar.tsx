@@ -45,7 +45,7 @@ export function CommonSidebar({
   // 多端 session 支持，type 传递给 useAuth，'client-manager' 映射为 'manager'
     const normalizedType = type === 'client-manager' ? 'manager' : type // Declare normalizedType once
   const authType = normalizedType
-  const { isAuthenticated, getLoginPath, user, refreshSession } = useAuth(authType)
+  const { isAuthenticated, user, refreshSession } = useAuth(authType)
 
   // 多端session支持，按type映射sessionKey，监听authStateChanged事件
   const sessionKeyMap = {
@@ -132,28 +132,7 @@ export function CommonSidebar({
                 className="px-5 py-1.5 bg-sage-600 text-white rounded font-medium hover:bg-sage-700 transition"
                 onClick={() => {
                   setShowLoginTip(false)
-                  // 登录跳转，所有端类型都处理
-                  let loginPath = "";
-                  switch(type) {
-                    case "admin":
-                      loginPath = "/admin/login";
-                      break;
-                    case "client-manager":
-                      loginPath = "/client-manager/login";
-                      break;
-                    case "manager":
-                      loginPath = "/client-manager/login";
-                      break;
-                    case "client":
-                      loginPath = "/client/login";
-                      break;
-                    case "surrogacy":
-                      loginPath = "/surrogacy/login";
-                      break;
-                    default:
-                      loginPath = getLoginPath(type);
-                  }
-                  router.push(loginPath);
+                  router.push("/")
                   // onClose();
                 }}
               >

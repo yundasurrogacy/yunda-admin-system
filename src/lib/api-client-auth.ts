@@ -17,16 +17,6 @@ interface LoginResponse {
     email: string
     name?: string
   }
-  parent?: {
-    id: string
-    email: string
-    name?: string
-  }
-  surrogate?: {
-    id: string
-    email: string
-    name?: string
-  }
   error?: string
 }
 
@@ -75,30 +65,6 @@ class ApiClient {
   // 管理员登录
   async adminLogin(credentials: LoginRequest): Promise<ApiResponse<LoginResponse>> {
     return this.request<LoginResponse>('/admin-login', {
-      method: 'POST',
-      body: JSON.stringify(credentials),
-    })
-  }
-
-  // 客户登录
-  async clientLogin(credentials: LoginRequest): Promise<ApiResponse<LoginResponse>> {
-    return this.request<LoginResponse>('/intended-parent-login', {
-      method: 'POST',
-      body: JSON.stringify({ email: credentials.username, password: credentials.password }),
-    })
-  }
-
-  // 客户经理登录
-  async managerLogin(credentials: LoginRequest): Promise<ApiResponse<LoginResponse>> {
-    return this.request<LoginResponse>('/client-manager-login', {
-      method: 'POST',
-      body: JSON.stringify(credentials),
-    })
-  }
-
-  // 代理母亲登录
-  async surrogateLogin(credentials: LoginRequest): Promise<ApiResponse<LoginResponse>> {
-    return this.request<LoginResponse>('/surrogate-login', {
       method: 'POST',
       body: JSON.stringify(credentials),
     })

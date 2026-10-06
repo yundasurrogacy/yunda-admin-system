@@ -11,7 +11,7 @@ interface AppTypeContextType {
 const AppTypeContext = createContext<AppTypeContextType | undefined>(undefined);
 
 export const AppTypeProvider = ({ children }: { children: React.ReactNode }) => {
-  const [appType, setAppType] = useState<AppType>("client");
+  const [appType, setAppType] = useState<AppType>("admin");
   return (
     <AppTypeContext.Provider value={{ appType, setAppType }}>
       {children}
