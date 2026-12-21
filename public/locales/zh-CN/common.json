@@ -131,6 +131,8 @@
   "categoryRelatedToEducation": "教育科普相关",
   "categoryRelatedToSuccess": "成功案例相关",
   "categoryRelatedToPsychology": "心理情绪相关",
+  "categoryRelatedToDonor": "捐精捐卵相关",
+  "categoryRelatedToInsurance": "保险与融资相关",
   "loginErrorDesc": "请检查您的账号和密码后重试。",
   "usernameOrPasswordError": "用户名或密码错误",
   "userNameOrPasswordError": "用户名或密码错误",

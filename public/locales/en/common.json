@@ -192,6 +192,8 @@
   "categoryRelatedToEducation": "Education Related",
   "categoryRelatedToSuccess": "Success Stories",
   "categoryRelatedToPsychology": "Psychology Related",
+  "categoryRelatedToDonor": "Egg & Sperm Donation",
+  "categoryRelatedToInsurance": "Insurance & Financing",
   "clientProfileDetail": {
     "notFound": "Intended parent ID not found",
     "fetchFailed": "Failed to fetch information",

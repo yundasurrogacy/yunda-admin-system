@@ -192,6 +192,8 @@ function BlogForm({ open, onOpenChange, onSubmit, initialValues }: any) {
     { key: 'categoryRelatedToEducation', value: '教育科普相关' },
     { key: 'categoryRelatedToSuccess', value: '成功案例相关' },
     { key: 'categoryRelatedToPsychology', value: '心理情绪相关' },
+    { key: 'categoryRelatedToDonor', value: '捐精捐卵相关' },
+    { key: 'categoryRelatedToInsurance', value: '保险与融资相关' },
   ];
 
   if (!open) return null;
@@ -621,6 +623,8 @@ const getCategoryTranslationKey = (category: string): string => {
     '教育科普相关': 'categoryRelatedToEducation',
     '成功案例相关': 'categoryRelatedToSuccess',
     '心理情绪相关': 'categoryRelatedToPsychology',
+    '捐精捐卵相关': 'categoryRelatedToDonor',
+    '保险与融资相关': 'categoryRelatedToInsurance',
   };
   
   return categoryMap[category] || category;

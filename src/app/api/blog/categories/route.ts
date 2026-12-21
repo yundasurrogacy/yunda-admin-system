@@ -27,6 +27,8 @@ const categoryOptions = [
   { alias: 'education', value: '教育科普相关' },
   { alias: 'success', value: '成功案例相关' },
   { alias: 'psychology', value: '心理情绪相关' },
+  { alias: 'donor', value: '捐精捐卵相关' },
+  { alias: 'insurance', value: '保险与融资相关' },
 ];
 
 export async function GET(request: NextRequest) {
